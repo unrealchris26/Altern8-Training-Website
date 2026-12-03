@@ -20,7 +20,6 @@ export function HeroCollage() {
           />
           <span aria-hidden className={s.fade} />
           <figcaption className={s.caption}>
-            <span aria-hidden className={s.dot} />
             Outdoor &amp; indoor sessions
           </figcaption>
         </figure>
@@ -49,7 +48,9 @@ export function HeroCollage() {
             <path d="M0 22V13.2C0 5.9 3.6 1.5 10.8 0l1.4 3.1C8.4 4.3 6.6 6.6 6.4 10H12v12H0Zm17.8 0V13.2C17.8 5.9 21.4 1.5 28.6 0L30 3.1c-3.8 1.2-5.6 3.5-5.8 6.9h5.6v12h-12Z" />
           </svg>
           <blockquote className={s.quote}>
-            <p>{testimonial.quote}</p>
+            <p>
+              <span className={s.highlight}>{testimonial.quote}</span>
+            </p>
           </blockquote>
           <figcaption className={s.footer}>
             <span className={s.name}>{testimonial.name}</span>

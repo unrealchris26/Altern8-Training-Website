@@ -30,7 +30,7 @@ export const site = {
   testimonial: {
     quote: "I love being able to just turn up and my workout is already planned for me.",
     name: "Rhiannon",
-    context: "Trains before the kids wake up",
+    context: "Member since 2024",
   },
   // From the Google Business Profile, as of 3 Dec 2026. Update as reviews come in.
   reviews: {
