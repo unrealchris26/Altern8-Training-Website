@@ -1,26 +1,138 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-anton: var(--ff-anton), "Arial Narrow", sans-serif;
+  --font-poppins: var(--ff-poppins), ui-sans-serif, system-ui, sans-serif;
+
+  --color-ink: #0f0f0f;
+  --color-ink-2: #181818;
+  --color-ink-3: #202020;
+  --color-chalk: #f4f2e8;
+  --color-stone: #b8b6a8;
+  --color-stone-2: #9e9c91;
+  --color-volt: #fbce07;
+  --color-volt-hi: #ffdb3d;
+  --color-volt-deep: #3b3207;
+
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out-strong: cubic-bezier(0.77, 0, 0.175, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer base {
+  html {
+    background: var(--color-ink);
+    color: var(--color-chalk);
+    color-scheme: dark;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scrollbar-color: #3a382f var(--color-ink);
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  body {
+    font-family: var(--font-sans);
+    min-height: 100svh;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  ::selection {
+    background: var(--color-volt);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-volt);
+    outline-offset: 3px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 12px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-ink);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #3a382f;
+    border: 3px solid var(--color-ink);
+    border-radius: 999px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ---------- Width-axis type voices (Archivo variable) ---------- */
+@utility font-wide {
+  font-variation-settings: "wdth" 112;
+}
+@utility font-xwide {
+  font-variation-settings: "wdth" 125;
+}
+
+/* ---------- Press feedback ---------- */
+@utility pressable {
+  transition-property: transform, background-color, border-color, color;
+  transition-duration: 160ms;
+  transition-timing-function: var(--ease-out-strong);
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+/* ---------- Load sequence: one orchestrated entrance ---------- */
+@keyframes rise {
+  from {
+    transform: translateY(0.55em);
+    opacity: 0;
+    filter: blur(6px);
+  }
+}
+@keyframes fade-up {
+  from {
+    transform: translateY(14px);
+    opacity: 0;
+  }
+}
+@keyframes card-reveal {
+  from {
+    clip-path: inset(8% 0 0 0 round 28px);
+    transform: translateY(24px);
+    opacity: 0;
+  }
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.enter-rise {
+  animation: rise 900ms var(--ease-out-strong) both;
+  animation-delay: calc(var(--i, 0) * 80ms + 120ms);
+}
+.enter-fade {
+  animation: fade-up 800ms var(--ease-out-strong) both;
+  animation-delay: calc(var(--i, 0) * 70ms + 420ms);
+}
+.enter-card {
+  animation: card-reveal 1100ms var(--ease-out-strong) both;
+  animation-delay: 220ms;
+}
+.marquee-track {
+  animation: marquee 48s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .enter-rise,
+  .enter-fade,
+  .enter-card {
+    animation: fade-in-only 400ms ease both;
+    animation-delay: 0ms;
+  }
+  .marquee-track {
+    animation: none;
+  }
+}
+@keyframes fade-in-only {
+  from {
+    opacity: 0;
+  }
 }
