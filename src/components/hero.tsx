@@ -17,12 +17,12 @@ export function Hero() {
         className="pointer-events-none absolute inset-y-0 left-4 right-4 -z-10 hidden overflow-hidden sm:left-8 sm:right-8 md:block"
       >
         <Image
-          src="/images/kettle-line-bold.png"
+          src="/images/kettle-line-smooth.png"
           alt=""
-          width={1706}
-          height={2188}
+          width={1700}
+          height={2199}
           sizes="(min-width: 1408px) 780px, 58vw"
-          className="absolute -top-[4%] right-[-14%] h-auto w-[58%] lg:right-[-8%] xl:right-[-4%] max-w-none rotate-[14deg] opacity-[0.14]"
+          className="absolute -top-[4%] right-[-14%] h-auto w-[58%] lg:right-[-8%] xl:right-[-4%] max-w-none rotate-[28deg] opacity-[0.14]"
         />
       </div>
 

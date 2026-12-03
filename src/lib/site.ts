@@ -26,11 +26,10 @@ export const site = {
     detail: "8 nutrition lessons · Coached at your level",
     detailShort: "8 nutrition lessons included",
   },
-  // SAMPLE TEXT ONLY: the owner will replace this with a real member's quote
-  // (word for word), their name and their own context line.
+  // Member quote supplied by the owner (word for word).
   testimonial: {
-    quote: "I finally found training that fits around school drop-offs. The coaches know my name and my limits.",
-    name: "Sarah M.",
+    quote: "I love being able to just turn up and my workout is already planned for me.",
+    name: "Rhiannon",
     context: "Trains before the kids wake up",
   },
   // From the Google Business Profile, as of 3 Dec 2026. Update as reviews come in.

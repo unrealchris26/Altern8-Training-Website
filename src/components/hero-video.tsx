@@ -5,7 +5,7 @@ import { useRef, useState } from "react";
 import { Play, X } from "lucide-react";
 import s from "./hero-collage.module.css";
 
-const VIDEO_SRC = "/videos/hall-session.mp4";
+const VIDEO_SRC = "/videos/home-video.mp4";
 
 /*
   The collage inset doubles as a video thumbnail. The player is a native
@@ -29,7 +29,7 @@ export function HeroVideo() {
         type="button"
         onClick={show}
         aria-haspopup="dialog"
-        aria-label="Play video: a small-group class training in the St Ives hall"
+        aria-label="Play the Altern8 Training video"
         className={s.inset}
       >
         <Image
@@ -48,7 +48,7 @@ export function HeroVideo() {
 
       <dialog
         ref={dialogRef}
-        aria-label="St Ives hall class video"
+        aria-label="Altern8 Training video"
         onClose={() => setOpen(false)}
         onClick={(e) => {
           // A click on the backdrop lands on the dialog element itself.

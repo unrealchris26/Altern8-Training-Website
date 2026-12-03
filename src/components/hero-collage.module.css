@@ -185,7 +185,7 @@
 
 .playerFrame {
   position: relative;
-  aspect-ratio: 848 / 480;
+  aspect-ratio: 960 / 544;
   border-radius: 20px;
   overflow: hidden;
   background: #000;
