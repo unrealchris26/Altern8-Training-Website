@@ -2,8 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Mail, Phone } from "lucide-react";
+import { type ReactNode, useEffect, useId, useRef, useState } from "react";
+import { ArrowUpRight, ChevronDown, Mail, Phone } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { site } from "@/lib/site";
 
@@ -34,6 +34,165 @@ function SpeedLines({ className }: { className?: string }) {
         </g>
       ))}
     </svg>
+  );
+}
+
+type NavItem = (typeof site.nav)[number];
+type NavChild = { label: string; note: string; href: string };
+const childrenOf = (item: NavItem): readonly NavChild[] | undefined =>
+  "children" in item ? item.children : undefined;
+
+// Internal routes go through next/link; everything else is a plain link.
+function NavLink({
+  href,
+  className,
+  onClick,
+  children,
+}: {
+  href: string;
+  className?: string;
+  onClick?: () => void;
+  children: ReactNode;
+}) {
+  if (href.startsWith("/")) {
+    return (
+      <Link href={href} className={className} onClick={onClick}>
+        {children}
+      </Link>
+    );
+  }
+  return (
+    <a href={href} className={className} onClick={onClick}>
+      {children}
+    </a>
+  );
+}
+
+const NAV_LINK =
+  "block py-2 text-[13px] font-bold uppercase tracking-[0.12em] text-chalk/85 transition-colors duration-200 hover:text-volt";
+
+/*
+  Desktop dropdown. A disclosure button, not an ARIA menu: it opens on
+  click or tap, and on hover for a mouse. Escape, a click outside or
+  tabbing away closes it.
+*/
+function NavDropdown({ label, items }: { label: string; items: readonly NavChild[] }) {
+  const [open, setOpen] = useState(false);
+  const rootRef = useRef<HTMLLIElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const reduceMotion = useReducedMotion();
+  const panelId = useId();
+
+  const cancelClose = () => {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+    closeTimer.current = null;
+  };
+
+  useEffect(() => {
+    if (!open) return;
+    const onPointer = (e: PointerEvent) => {
+      if (!rootRef.current?.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        buttonRef.current?.focus();
+      }
+    };
+    document.addEventListener("pointerdown", onPointer);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onPointer);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  useEffect(() => cancelClose, []);
+
+  return (
+    <li
+      ref={rootRef}
+      className="relative"
+      onPointerEnter={(e) => {
+        if (e.pointerType !== "mouse") return;
+        cancelClose();
+        setOpen(true);
+      }}
+      onPointerLeave={(e) => {
+        if (e.pointerType !== "mouse") return;
+        cancelClose();
+        closeTimer.current = setTimeout(() => setOpen(false), 140);
+      }}
+      onBlur={(e) => {
+        if (!rootRef.current?.contains(e.relatedTarget as Node | null)) setOpen(false);
+      }}
+    >
+      <button
+        ref={buttonRef}
+        type="button"
+        aria-expanded={open}
+        aria-controls={panelId}
+        onClick={() => setOpen((v) => !v)}
+        className={`${NAV_LINK} inline-flex items-center gap-1.5 ${open ? "text-volt" : ""}`}
+      >
+        {label}
+        <ChevronDown
+          aria-hidden
+          strokeWidth={2.5}
+          className={`size-3.5 transition-transform duration-200 ease-[var(--ease-out-strong)] ${
+            open ? "rotate-180" : ""
+          }`}
+        />
+      </button>
+
+      <AnimatePresence>
+        {open && (
+          <div className="absolute left-1/2 top-full -translate-x-1/2 pt-3">
+            <motion.div
+              id={panelId}
+              initial={{ opacity: 0, transform: reduceMotion ? "none" : "translateY(-6px) scale(0.98)" }}
+              animate={{
+                opacity: 1,
+                transform: "translateY(0px) scale(1)",
+                transition: { duration: 0.2, ease: EASE_OUT },
+              }}
+              exit={{
+                opacity: 0,
+                transform: reduceMotion ? "none" : "translateY(-4px) scale(0.99)",
+                transition: { duration: 0.12, ease: EASE_OUT },
+              }}
+              style={{ transformOrigin: "top center" }}
+              className="w-[300px] rounded-[6px] border border-white/[0.1] bg-ink-2 p-2 shadow-[0_24px_48px_-12px_rgba(0,0,0,0.7)]"
+            >
+              <ul>
+                {items.map((child) => (
+                  <li key={child.href}>
+                    <NavLink
+                      href={child.href}
+                      onClick={() => setOpen(false)}
+                      className="group flex items-start justify-between gap-4 rounded-[4px] px-3.5 py-3 transition-colors duration-150 hover:bg-ink-3"
+                    >
+                      <span>
+                        <span className="block text-[14px] font-semibold text-chalk transition-colors duration-150 group-hover:text-volt">
+                          {child.label}
+                        </span>
+                        <span className="mt-0.5 block text-[13px] text-stone">{child.note}</span>
+                      </span>
+                      <ArrowUpRight
+                        aria-hidden
+                        strokeWidth={2.25}
+                        className="mt-0.5 size-4 shrink-0 text-stone-2 transition-colors duration-150 group-hover:text-volt"
+                      />
+                    </NavLink>
+                  </li>
+                ))}
+              </ul>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+    </li>
   );
 }
 
@@ -107,16 +266,18 @@ export function SiteHeader() {
         <div className="relative z-50 flex items-center gap-3 lg:gap-10">
           <nav aria-label="Main" className="hidden lg:block">
             <ul className="flex items-center gap-8 xl:gap-9">
-              {site.nav.map((item) => (
-                <li key={item.label}>
-                  <a
-                    href={item.href}
-                    className="block py-2 text-[13px] font-bold uppercase tracking-[0.12em] text-chalk/85 transition-colors duration-200 hover:text-volt"
-                  >
-                    {item.label}
-                  </a>
-                </li>
-              ))}
+              {site.nav.map((item) => {
+                const children = childrenOf(item);
+                return children ? (
+                  <NavDropdown key={item.label} label={item.label} items={children} />
+                ) : (
+                  <li key={item.label}>
+                    <NavLink href={item.href} className={NAV_LINK}>
+                      {item.label}
+                    </NavLink>
+                  </li>
+                );
+              })}
             </ul>
           </nav>
 
@@ -196,18 +357,44 @@ export function SiteHeader() {
                         },
                       }}
                     >
-                      <a
-                        href={item.href}
-                        onClick={() => setOpen(false)}
-                        className="flex items-center justify-between py-4 text-[15px] font-bold uppercase tracking-[0.12em] text-chalk"
-                      >
-                        {item.label}
-                        <ArrowUpRight
-                          aria-hidden
-                          className="size-5 text-stone-2"
-                          strokeWidth={2.25}
-                        />
-                      </a>
+                      {childrenOf(item) ? (
+                        <div className="py-4">
+                          <p className="text-[15px] font-bold uppercase tracking-[0.12em] text-chalk">
+                            {item.label}
+                          </p>
+                          <ul className="mt-2">
+                            {childrenOf(item)!.map((child) => (
+                              <li key={child.href}>
+                                <NavLink
+                                  href={child.href}
+                                  onClick={() => setOpen(false)}
+                                  className="flex items-center justify-between border-l-2 border-white/[0.1] py-2.5 pl-4 text-[15px] font-medium text-stone transition-colors duration-200 hover:border-volt hover:text-chalk"
+                                >
+                                  {child.label}
+                                  <ArrowUpRight
+                                    aria-hidden
+                                    className="size-5 text-stone-2"
+                                    strokeWidth={2.25}
+                                  />
+                                </NavLink>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      ) : (
+                        <NavLink
+                          href={item.href}
+                          onClick={() => setOpen(false)}
+                          className="flex items-center justify-between py-4 text-[15px] font-bold uppercase tracking-[0.12em] text-chalk"
+                        >
+                          {item.label}
+                          <ArrowUpRight
+                            aria-hidden
+                            className="size-5 text-stone-2"
+                            strokeWidth={2.25}
+                          />
+                        </NavLink>
+                      )}
                     </motion.li>
                   ))}
                 </motion.ul>

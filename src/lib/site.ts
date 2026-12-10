@@ -13,7 +13,23 @@ export const site = {
   chatWithKpHref: "https://welcome.altern8training.com.au/book-a-call-3514",
   timetableHref: `${LIVE}/schedule/`,
   nav: [
-    { label: "Services", href: `${LIVE}/intro-to-training-programs/` },
+    {
+      label: "Services",
+      href: `${LIVE}/intro-to-training-programs/`,
+      // Shown as a dropdown in the header. Internal routes start with "/".
+      children: [
+        {
+          label: "Training programs",
+          note: "Intro, group, outdoor and strength",
+          href: `${LIVE}/intro-to-training-programs/`,
+        },
+        {
+          label: "Where to start quiz",
+          note: "6 questions, 1 minute, a free plan",
+          href: "/quiz",
+        },
+      ],
+    },
     { label: "About", href: `${LIVE}/our-story/` },
     { label: "Resources", href: `${LIVE}/category/blog/` },
     { label: "Store", href: `${LIVE}/store/` },
@@ -22,7 +38,7 @@ export const site = {
   ],
   offer: {
     title: "4-Week Intro Program",
-    price: "$159",
+    price: "$199",
     detail: "8 nutrition lessons · Coached at your level",
     detailShort: "8 nutrition lessons included",
   },
