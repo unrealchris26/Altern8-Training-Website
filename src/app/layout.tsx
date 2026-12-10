@@ -26,7 +26,7 @@ const poppins = Poppins({
 export const metadata: Metadata = {
   title: "Altern8 Training | Small-group training in St Ives, Sydney",
   description:
-    "Small-group coaching in St Ives, adapted to your level. Flexible start times, indoor and outdoor sessions and nutrition support built in. Start the 4-Week Intro Program for $159.",
+    "Small-group coaching in St Ives, adapted to your level. Flexible start times, indoor and outdoor sessions and nutrition support built in. Start the 4-Week Intro Program for $199.",
 };
 
 export const viewport: Viewport = {
