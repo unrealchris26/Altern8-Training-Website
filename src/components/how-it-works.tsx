@@ -36,11 +36,11 @@ export function HowItWorks() {
   return (
     <section
       aria-labelledby="how-it-works-title"
-      className="bg-[#111111] px-[max(5vw,20px)] py-[120px] font-inter leading-[normal] text-[#F5F3EE]"
+      className="bg-[#111111] px-[max(5vw,20px)] py-[72px] max-sm:py-14 font-inter leading-[normal] text-[#F5F3EE]"
     >
       <div className="mx-auto flex max-w-[1216px] flex-col gap-16">
         <div className="flex flex-wrap items-end justify-between gap-x-16 gap-y-8">
-          <div className="flex min-w-0 flex-[1_1_520px] flex-col gap-5">
+          <div className="flex min-w-0 flex-[1_1_520px] flex-col gap-5 max-sm:items-center max-sm:text-center">
             <div className="flex items-center gap-3">
               <div className="flex size-8 items-center justify-center rounded-full bg-[#3A3205]">
                 <svg
@@ -61,17 +61,17 @@ export function HowItWorks() {
             </div>
             <h2
               id="how-it-works-title"
-              className="font-sans text-[64px] font-extrabold leading-none tracking-[-0.035em] text-[#F5F3EE]"
+              className="font-sans text-[64px] font-extrabold leading-none tracking-[-0.035em] text-[#F5F3EE] max-sm:text-[44px] max-sm:text-balance"
             >
               Three steps to your <span className="text-volt">first session.</span>
             </h2>
           </div>
-          <div className="flex min-w-0 flex-[0_1_440px] flex-col gap-6">
+          <div className="flex min-w-0 flex-[0_1_440px] flex-col gap-6 max-sm:items-center max-sm:text-center">
             <p className="text-[18px] leading-[1.6] text-[#C9C6BF]">
               Never trained in a group before? That&apos;s fine. Here&apos;s
               exactly what happens after you claim your intro.
             </p>
-            <ClaimIntroButton className="inline-flex gap-4 self-start pl-7 text-[17px]" />
+            <ClaimIntroButton className="inline-flex gap-4 self-start pl-7 text-[17px] max-sm:self-center" />
           </div>
         </div>
 

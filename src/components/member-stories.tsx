@@ -26,11 +26,11 @@ export function MemberStories() {
   return (
     <section
       aria-labelledby="member-stories-title"
-      className="bg-[#111111] px-[max(5vw,20px)] py-[120px] font-inter leading-[normal] text-[#F5F3EE]"
+      className="bg-[#111111] px-[max(5vw,20px)] py-[72px] max-sm:py-14 font-inter leading-[normal] text-[#F5F3EE]"
     >
       <div className="mx-auto flex max-w-[1216px] flex-col gap-14">
         <div className="flex flex-wrap items-end justify-between gap-x-16 gap-y-8">
-          <div className="flex min-w-0 flex-[1_1_560px] flex-col gap-5">
+          <div className="flex min-w-0 flex-[1_1_560px] flex-col gap-5 max-sm:items-center max-sm:text-center">
             <div className="flex items-center gap-3">
               <div className="flex size-8 items-center justify-center rounded-full bg-[#3A3205]">
                 <svg
@@ -51,13 +51,13 @@ export function MemberStories() {
             </div>
             <h2
               id="member-stories-title"
-              className="font-sans text-[64px] font-extrabold leading-none tracking-[-0.035em]"
+              className="font-sans text-[64px] font-extrabold leading-none tracking-[-0.035em] max-sm:text-[44px] max-sm:text-balance"
             >
               Busy lives. <span className="text-volt">Still showing up.</span>
             </h2>
           </div>
 
-          <div className="flex min-w-0 flex-[0_1_300px] flex-col gap-2.5">
+          <div className="flex min-w-0 flex-[0_1_300px] flex-col gap-2.5 max-sm:items-center max-sm:text-center">
             <div className="flex items-center gap-3">
               <span className="font-sans text-[40px] font-extrabold tracking-[-0.03em]">
                 {site.reviews.rating}
@@ -81,7 +81,7 @@ export function MemberStories() {
               href={site.reviews.readMoreHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="self-start text-[15px] font-semibold text-volt underline transition-colors duration-200 hover:text-[#FFE066]"
+              className="self-start max-sm:self-center text-[15px] font-semibold text-volt underline transition-colors duration-200 hover:text-[#FFE066]"
             >
               Read more reviews
               <span className="sr-only"> (opens in a new tab)</span>

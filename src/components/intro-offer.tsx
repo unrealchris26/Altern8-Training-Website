@@ -24,18 +24,18 @@ export function IntroOffer() {
   return (
     <section
       aria-labelledby="intro-offer-title"
-      className="bg-[#111111] px-[max(5vw,20px)] py-[120px] font-inter leading-[normal]"
+      className="bg-[#111111] px-[max(5vw,20px)] py-[72px] max-sm:py-14 font-inter leading-[normal]"
     >
       <div className="mx-auto flex max-w-[1216px] flex-wrap items-stretch gap-12 rounded-[36px] bg-volt p-5 text-[#111111] sm:p-[clamp(28px,5vw,64px)]">
         {/* Checklist. The price card wraps below it once both can't fit. */}
         <div className="flex min-w-0 flex-[999_1_520px] flex-col gap-10">
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-4 max-sm:text-center">
             <div className="font-sans font-xwide text-[13px] font-bold tracking-[0.16em]">
               THE INTRO OFFER
             </div>
             <h2
               id="intro-offer-title"
-              className="font-sans text-[56px] font-extrabold leading-none tracking-[-0.035em]"
+              className="font-sans text-[56px] font-extrabold leading-none tracking-[-0.035em] max-sm:text-[40px] max-sm:text-balance"
             >
               What&apos;s in your 4-week intro.
             </h2>
