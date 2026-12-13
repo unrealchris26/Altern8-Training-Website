@@ -110,12 +110,9 @@ export function SiteFooter() {
             <FooterLink href={site.social.instagram} external>
               Instagram
             </FooterLink>
-            {/* Hidden until the Facebook page link is added in site.ts. */}
-            {site.social.facebook && (
-              <FooterLink href={site.social.facebook} external>
-                Facebook
-              </FooterLink>
-            )}
+            <FooterLink href={site.social.facebook} external>
+              Facebook
+            </FooterLink>
           </div>
         </div>
 
