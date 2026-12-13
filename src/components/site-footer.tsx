@@ -1,9 +1,21 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { CalendarCheck, Mail, MapPin, Phone } from "lucide-react";
 import { site } from "@/lib/site";
+import { FacebookIcon, InstagramIcon, WhatsAppIcon } from "./social-icons";
+
+const SOCIAL = [
+  { label: "Facebook", href: site.social.facebook, Icon: FacebookIcon },
+  { label: "Instagram", href: site.social.instagram, Icon: InstagramIcon },
+  { label: "WhatsApp", href: site.social.whatsapp, Icon: WhatsAppIcon },
+] as const;
 
 const LINK = "text-[15px] text-[#E6E3DC] transition-colors duration-200 hover:text-volt";
+
+// Contact links and the address carry a small yellow icon on the left.
+const ICON = "size-4 shrink-0 text-volt";
+const ICON_LINK = `${LINK} inline-flex items-center gap-2.5 self-start`;
 
 const HEADING =
   "font-sans font-xwide text-[13px] font-bold tracking-[0.16em] text-volt";
@@ -79,24 +91,19 @@ export function SiteFooter() {
 
           <div className="flex min-w-0 flex-[1_1_180px] flex-col gap-3.5">
             <div className={HEADING}>VISIT</div>
-            <div className="flex flex-col gap-1">
-              <span className="text-[13px] text-[#8A877F]">Indoors</span>
+            <div className="flex items-start gap-2.5">
+              <MapPin aria-hidden className={`${ICON} mt-[3px]`} strokeWidth={2.25} />
               <span className="text-[15px] leading-[1.5] text-[#E6E3DC]">
                 161 Warrimoo Ave
                 <br />
                 St Ives Chase NSW 2075
               </span>
             </div>
-            <div className="flex flex-col gap-1">
-              <span className="text-[13px] text-[#8A877F]">Outdoors</span>
-              <span className="text-[15px] leading-[1.5] text-[#E6E3DC]">
-                Putarri Reserve, St Ives
-              </span>
-            </div>
+            {/* Indented to line up with the address text, past the pin. */}
             <FooterLink
               href={site.directionsHref}
               external
-              className="self-start text-[15px] font-semibold text-volt underline transition-colors duration-200 hover:text-[#FFE066]"
+              className="ml-[26px] self-start text-[15px] font-semibold text-volt underline transition-colors duration-200 hover:text-[#FFE066]"
             >
               Get directions
             </FooterLink>
@@ -104,15 +111,36 @@ export function SiteFooter() {
 
           <div className="flex min-w-0 flex-[1_1_180px] flex-col gap-3.5">
             <div className={HEADING}>CONTACT</div>
-            <FooterLink href="tel:0450909388">{site.phone.display}</FooterLink>
-            <FooterLink href={`mailto:${site.email}`}>{site.email}</FooterLink>
-            <FooterLink href={site.chatWithKpHref}>Book a chat with KP</FooterLink>
-            <FooterLink href={site.social.instagram} external>
-              Instagram
+            <FooterLink href="tel:0450909388" className={ICON_LINK}>
+              <Phone aria-hidden className={ICON} strokeWidth={2.25} />
+              {site.phone.display}
             </FooterLink>
-            <FooterLink href={site.social.facebook} external>
-              Facebook
+            <FooterLink href={`mailto:${site.email}`} className={ICON_LINK}>
+              <Mail aria-hidden className={ICON} strokeWidth={2.25} />
+              {site.email}
             </FooterLink>
+            <FooterLink href={site.chatWithKpHref} className={ICON_LINK}>
+              <CalendarCheck aria-hidden className={ICON} strokeWidth={2.25} />
+              Book a chat with KP
+            </FooterLink>
+            {/* Social icons. Each link is a 40px tap target; the row is
+                pulled left so the first icon lines up with the text above. */}
+            <ul className="-ml-[9px] flex items-center gap-1">
+              {SOCIAL.map(({ label, href, Icon }) => (
+                <li key={label}>
+                  <a
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${label} (opens in a new tab)`}
+                    title={label}
+                    className="grid size-10 place-items-center text-[#E6E3DC] transition-colors duration-200 hover:text-volt"
+                  >
+                    <Icon className="size-[22px]" />
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
 

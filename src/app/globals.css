@@ -121,6 +121,14 @@
 .marquee-track {
   animation: marquee 48s linear infinite;
 }
+/* Modifiers for <Marquee>. Kept beside .marquee-track: as plain CSS they
+   outrank Tailwind utilities, so utilities can't change the animation. */
+.marquee-track.marquee-reverse {
+  animation-direction: reverse;
+}
+.marquee-track.marquee-pausable:hover {
+  animation-play-state: paused;
+}
 
 @media (prefers-reduced-motion: reduce) {
   .enter-rise,

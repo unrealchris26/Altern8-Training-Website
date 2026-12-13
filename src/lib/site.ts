@@ -18,6 +18,7 @@ export const site = {
   social: {
     instagram: "https://www.instagram.com/altern8training/",
     facebook: "https://www.facebook.com/altern8training/",
+    whatsapp: "https://api.whatsapp.com/message/4K64IS4L5BKII1?autoload=1&app_absent=0",
   },
   legal: {
     privacy: `${LIVE}/privacy-policy/`,

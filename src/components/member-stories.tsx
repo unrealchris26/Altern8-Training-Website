@@ -1,26 +1,52 @@
 import Image from "next/image";
 import { site } from "@/lib/site";
-
-// Real Google reviews. Keep them word for word.
-const REVIEWS = [
-  {
-    name: "Rebecca Hill",
-    photo: "/images/review-rebecca-hill.jpg",
-    text: "I joined Altern8 2 months ago thinking that I would try and fit in one session per week. I love the flexibility of the classes and all the trainers are amazing. They are so encouraging and they keep me motivated. I now attend 3-4 times per week.",
-  },
-  {
-    name: "Heather McEvoy",
-    photo: "/images/review-heather-mcevoy.jpg",
-    text: "I never thought I would be able to do this kind of workout due to age and injuries. But with the care, expertise, and attention to form, Kieren and all the team at Altern8 show, my health, strength and overall wellbeing is the best it has been in years! It's a great friendly gym community. Highly recommended!!",
-  },
-  {
-    name: "Veenu Bharara",
-    photo: "/images/review-veenu-bharara.jpg",
-    text: "I was never a gym person till last year, never liked the closed feeling of it. When I got referred to Altern8 last year, I discovered a format which suits me and the community was the bonus. Thanks to Kieren and team for creating a supportive environment for everyone to achieve their goals.",
-  },
-] as const;
+import { googleReviews, type GoogleReview } from "@/lib/reviews";
+import { ReviewsCarousel } from "./reviews-carousel";
 
 const STARS = [0, 1, 2, 3, 4];
+
+// Google's letter-avatar colours, picked from the name so each reviewer
+// always gets the same one.
+const AVATAR_COLOURS = ["#1A73E8", "#E8710A", "#188038", "#A142F4", "#D93025", "#12B5CB"];
+function avatarColour(name: string) {
+  let h = 0;
+  for (const ch of name) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  return AVATAR_COLOURS[h % AVATAR_COLOURS.length];
+}
+
+function ReviewCard({ review: r }: { review: GoogleReview }) {
+  return (
+    <article className="flex w-full min-w-0 flex-col gap-3 rounded-lg border border-[#DADCE0] bg-white px-5 pb-[22px] pt-5 font-roboto">
+      <div className="flex items-center gap-3">
+        {r.photo ? (
+          <span className="relative size-10 flex-none overflow-hidden rounded-full">
+            <Image src={r.photo} alt={r.name} fill sizes="40px" className="object-cover" />
+          </span>
+        ) : (
+          <span
+            aria-hidden
+            className="grid size-10 flex-none place-items-center rounded-full text-[18px] font-medium text-white"
+            style={{ backgroundColor: avatarColour(r.name) }}
+          >
+            {r.name.charAt(0).toUpperCase()}
+          </span>
+        )}
+        <div className="flex min-w-0 flex-col gap-0.5">
+          <span className="text-[15px] font-medium text-[#202124]">{r.name}</span>
+          <span className="text-[12px] text-[#70757A]">Google review</span>
+        </div>
+      </div>
+      <div role="img" aria-label="5 out of 5 stars" className="flex gap-px">
+        {STARS.map((i) => (
+          <svg key={i} aria-hidden width="16" height="16" viewBox="0 0 24 24" fill="#FBBC04">
+            <path d="M12 17.3l6.2 3.7-1.6-7 5.4-4.7-7.2-.6L12 2 9.2 8.7l-7.2.6 5.4 4.7-1.6 7z" />
+          </svg>
+        ))}
+      </div>
+      <p className="text-[14px] leading-5 text-[#3C4043]">{r.text}</p>
+    </article>
+  );
+}
 
 export function MemberStories() {
   return (
@@ -89,32 +115,11 @@ export function MemberStories() {
           </div>
         </div>
 
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(300px,100%),1fr))] items-stretch gap-6">
-          {REVIEWS.map((r) => (
-            <article
-              key={r.name}
-              className="flex min-w-0 flex-col gap-3 rounded-lg border border-[#DADCE0] bg-white px-5 pb-[22px] pt-5 font-roboto"
-            >
-              <div className="flex items-center gap-3">
-                <span className="relative size-10 flex-none overflow-hidden rounded-full">
-                  <Image src={r.photo} alt={r.name} fill sizes="40px" className="object-cover" />
-                </span>
-                <div className="flex min-w-0 flex-col gap-0.5">
-                  <span className="text-[15px] font-medium text-[#202124]">{r.name}</span>
-                  <span className="text-[12px] text-[#70757A]">Google review</span>
-                </div>
-              </div>
-              <div role="img" aria-label="5 out of 5 stars" className="flex gap-px">
-                {STARS.map((i) => (
-                  <svg key={i} aria-hidden width="16" height="16" viewBox="0 0 24 24" fill="#FBBC04">
-                    <path d="M12 17.3l6.2 3.7-1.6-7 5.4-4.7-7.2-.6L12 2 9.2 8.7l-7.2.6 5.4 4.7-1.6 7z" />
-                  </svg>
-                ))}
-              </div>
-              <p className="text-[14px] leading-5 text-[#3C4043]">{r.text}</p>
-            </article>
+        <ReviewsCarousel label="Google reviews">
+          {googleReviews.map((r) => (
+            <ReviewCard key={r.name} review={r} />
           ))}
-        </div>
+        </ReviewsCarousel>
       </div>
     </section>
   );
