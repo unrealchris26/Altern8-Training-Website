@@ -2,6 +2,7 @@ import Image from "next/image";
 import { site } from "@/lib/site";
 import { googleReviews, type GoogleReview } from "@/lib/reviews";
 import { ReviewsCarousel } from "./reviews-carousel";
+import { ReviewText } from "./review-text";
 
 const STARS = [0, 1, 2, 3, 4];
 
@@ -43,7 +44,7 @@ function ReviewCard({ review: r }: { review: GoogleReview }) {
           </svg>
         ))}
       </div>
-      <p className="text-[14px] leading-5 text-[#3C4043]">{r.text}</p>
+      <ReviewText text={r.text} />
     </article>
   );
 }

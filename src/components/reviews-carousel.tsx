@@ -73,7 +73,7 @@ export function ReviewsCarousel({ label, children }: { label: string; children: 
         ref={trackRef}
         id={trackId}
         tabIndex={0}
-        className="flex snap-x snap-mandatory gap-6 overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="flex items-start snap-x snap-mandatory gap-6 overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {Children.map(children, (child) => (
           <li className="flex shrink-0 basis-[85%] snap-start md:basis-[calc((100%-24px)/2)] lg:basis-[calc((100%-48px)/3)]">
