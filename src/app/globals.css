@@ -4,6 +4,8 @@
   --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
   --font-anton: var(--ff-anton), "Arial Narrow", sans-serif;
   --font-poppins: var(--ff-poppins), ui-sans-serif, system-ui, sans-serif;
+  --font-inter: var(--ff-inter), Arial, sans-serif;
+  --font-roboto: var(--ff-roboto), Arial, sans-serif;
 
   --color-ink: #0f0f0f;
   --color-ink-2: #181818;

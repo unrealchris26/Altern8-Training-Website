@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Anton, Archivo, Poppins } from "next/font/google";
+import { Anton, Archivo, Inter, Poppins, Roboto } from "next/font/google";
+import { SiteFooter } from "@/components/site-footer";
 import "./globals.css";
 
 const archivo = Archivo({
@@ -23,6 +24,20 @@ const poppins = Poppins({
   display: "swap",
 });
 
+// Body copy in the homepage sections below the marquee.
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--ff-inter",
+  display: "swap",
+});
+
+// Google review cards only, so they read like the real thing.
+const roboto = Roboto({
+  subsets: ["latin"],
+  variable: "--ff-roboto",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   title: "Altern8 Training | Small-group training in St Ives, Sydney",
   description:
@@ -35,8 +50,11 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-AU" className={`${archivo.variable} ${anton.variable} ${poppins.variable}`}>
-      <body>{children}</body>
+    <html lang="en-AU" className={`${archivo.variable} ${anton.variable} ${poppins.variable} ${inter.variable} ${roboto.variable}`}>
+      <body>
+        {children}
+        <SiteFooter />
+      </body>
     </html>
   );
 }
