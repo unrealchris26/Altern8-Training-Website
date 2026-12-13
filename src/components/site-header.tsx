@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { type ReactNode, useEffect, useId, useRef, useState } from "react";
 import { ArrowUpRight, ChevronDown, Mail, Phone } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
@@ -42,6 +43,12 @@ type NavChild = { label: string; note: string; href: string };
 const childrenOf = (item: NavItem): readonly NavChild[] | undefined =>
   "children" in item ? item.children : undefined;
 
+// A menu item is active when the current page is it or one of its children.
+// Only internal routes ("/...") can match.
+const isActive = (item: NavItem, path: string) =>
+  item.href === path || (childrenOf(item)?.some((c) => c.href === path) ?? false);
+const current = (href: string, path: string) => (href === path ? ("page" as const) : undefined);
+
 // Internal routes go through next/link; everything else is a plain link.
 function NavLink({
   href,
@@ -54,9 +61,10 @@ function NavLink({
   onClick?: () => void;
   children: ReactNode;
 }) {
+  const path = usePathname();
   if (href.startsWith("/")) {
     return (
-      <Link href={href} className={className} onClick={onClick}>
+      <Link href={href} className={className} onClick={onClick} aria-current={current(href, path)}>
         {children}
       </Link>
     );
@@ -76,7 +84,15 @@ const NAV_LINK =
   click or tap, and on hover for a mouse. Escape, a click outside or
   tabbing away closes it.
 */
-function NavDropdown({ label, items }: { label: string; items: readonly NavChild[] }) {
+function NavDropdown({
+  label,
+  items,
+  active = false,
+}: {
+  label: string;
+  items: readonly NavChild[];
+  active?: boolean;
+}) {
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLLIElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -134,7 +150,7 @@ function NavDropdown({ label, items }: { label: string; items: readonly NavChild
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((v) => !v)}
-        className={`${NAV_LINK} inline-flex items-center gap-1.5 ${open ? "text-volt" : ""}`}
+        className={`${NAV_LINK} inline-flex items-center gap-1.5 ${open || active ? "text-volt" : ""}`}
       >
         {label}
         <ChevronDown
@@ -171,10 +187,10 @@ function NavDropdown({ label, items }: { label: string; items: readonly NavChild
                     <NavLink
                       href={child.href}
                       onClick={() => setOpen(false)}
-                      className="group flex items-start justify-between gap-4 rounded-[4px] px-3.5 py-3 transition-colors duration-150 hover:bg-ink-3"
+                      className="group flex items-start justify-between gap-4 rounded-[4px] px-3.5 py-3 transition-colors duration-150 hover:bg-ink-3 aria-[current=page]:bg-ink-3"
                     >
                       <span>
-                        <span className="block text-[14px] font-semibold text-chalk transition-colors duration-150 group-hover:text-volt">
+                        <span className="block text-[14px] font-semibold text-chalk transition-colors duration-150 group-hover:text-volt group-aria-[current=page]:text-volt">
                           {child.label}
                         </span>
                         <span className="mt-0.5 block text-[13px] text-stone">{child.note}</span>
@@ -200,6 +216,7 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const reduceMotion = useReducedMotion();
+  const path = usePathname();
 
   useEffect(() => {
     if (!open) return;
@@ -269,10 +286,15 @@ export function SiteHeader() {
               {site.nav.map((item) => {
                 const children = childrenOf(item);
                 return children ? (
-                  <NavDropdown key={item.label} label={item.label} items={children} />
+                  <NavDropdown
+                    key={item.label}
+                    label={item.label}
+                    items={children}
+                    active={isActive(item, path)}
+                  />
                 ) : (
                   <li key={item.label}>
-                    <NavLink href={item.href} className={NAV_LINK}>
+                    <NavLink href={item.href} className={`${NAV_LINK} aria-[current=page]:text-volt`}>
                       {item.label}
                     </NavLink>
                   </li>
@@ -359,7 +381,11 @@ export function SiteHeader() {
                     >
                       {childrenOf(item) ? (
                         <div className="py-4">
-                          <p className="text-[15px] font-bold uppercase tracking-[0.12em] text-chalk">
+                          <p
+                            className={`text-[15px] font-bold uppercase tracking-[0.12em] ${
+                              isActive(item, path) ? "text-volt" : "text-chalk"
+                            }`}
+                          >
                             {item.label}
                           </p>
                           <ul className="mt-2">
@@ -368,7 +394,7 @@ export function SiteHeader() {
                                 <NavLink
                                   href={child.href}
                                   onClick={() => setOpen(false)}
-                                  className="flex items-center justify-between border-l-2 border-white/[0.1] py-2.5 pl-4 text-[15px] font-medium text-stone transition-colors duration-200 hover:border-volt hover:text-chalk"
+                                  className="flex items-center justify-between border-l-2 border-white/[0.1] py-2.5 pl-4 text-[15px] font-medium text-stone transition-colors duration-200 hover:border-volt hover:text-chalk aria-[current=page]:border-volt aria-[current=page]:text-chalk"
                                 >
                                   {child.label}
                                   <ArrowUpRight
@@ -385,7 +411,7 @@ export function SiteHeader() {
                         <NavLink
                           href={item.href}
                           onClick={() => setOpen(false)}
-                          className="flex items-center justify-between py-4 text-[15px] font-bold uppercase tracking-[0.12em] text-chalk"
+                          className="flex items-center justify-between py-4 text-[15px] font-bold uppercase tracking-[0.12em] text-chalk aria-[current=page]:text-volt"
                         >
                           {item.label}
                           <ArrowUpRight

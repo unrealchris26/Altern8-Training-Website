@@ -42,7 +42,14 @@ export const site = {
         },
       ],
     },
-    { label: "About", href: `${LIVE}/our-story/` },
+    {
+      label: "About",
+      href: `${LIVE}/our-story/`,
+      children: [
+        { label: "Our story", note: "How Altern8 started", href: `${LIVE}/our-story/` },
+        { label: "Our team", note: "Meet the coaches", href: "/our-team" },
+      ],
+    },
     { label: "Resources", href: `${LIVE}/category/blog/` },
     { label: "Store", href: `${LIVE}/store/` },
     { label: "Reviews", href: `${LIVE}/reviews/` },
