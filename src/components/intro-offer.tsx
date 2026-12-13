@@ -1,5 +1,5 @@
 import { site } from "@/lib/site";
-import { ClaimIntroButton } from "./claim-intro-button";
+import { ClaimIntroButton } from "./pill-button";
 
 const INCLUDED = [
   {

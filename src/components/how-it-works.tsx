@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ClaimIntroButton } from "./claim-intro-button";
+import { ClaimIntroButton } from "./pill-button";
 
 const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri"] as const;
 
