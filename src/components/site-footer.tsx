@@ -41,7 +41,7 @@ function FooterLink({
 
 export function SiteFooter() {
   return (
-    <footer className="bg-[#0B0B0B] px-[max(5vw,20px)] pb-8 pt-[88px] font-inter leading-[normal] text-[#F5F3EE]">
+    <footer className="bg-[#0B0B0B] px-[max(5vw,20px)] pb-8 pt-[88px] max-sm:pt-14 font-inter leading-[normal] text-[#F5F3EE]">
       <div className="mx-auto flex max-w-[1216px] flex-col gap-16">
         {/* Columns wrap onto their own rows as the screen narrows. */}
         <div className="flex flex-wrap gap-x-10 gap-y-12">
