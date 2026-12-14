@@ -13,6 +13,13 @@ export const site = {
   chatWithKpHref: "https://welcome.altern8training.com.au/book-a-call-3514",
   timetableHref: `${LIVE}/schedule/`,
   quizHref: "/quiz",
+  // Intro to Training Program page (same URL as on the live site).
+  introProgram: {
+    href: "/intro-to-training-programs",
+    // "Get started today" on the price card: the WellnessLiving checkout.
+    getStartedHref:
+      "https://app.wellnessliving.com/rs/catalog-view.html?k_business=413685&id_sale=1&k_id=2763186",
+  },
   // Members-only "Pause your membership" page: footer link only, not in the menu.
   membershipHoldHref: "/membership-hold",
   directionsHref:
@@ -29,13 +36,13 @@ export const site = {
   nav: [
     {
       label: "Services",
-      href: `${LIVE}/intro-to-training-programs/`,
+      href: "/intro-to-training-programs",
       // Shown as a dropdown in the header. Internal routes start with "/".
       children: [
         {
-          label: "Training programs",
-          note: "Intro, group, outdoor and strength",
-          href: `${LIVE}/intro-to-training-programs/`,
+          label: "Intro to Training Program",
+          note: "4 weeks, $199",
+          href: "/intro-to-training-programs",
         },
         {
           label: "Where to start quiz",
