@@ -89,6 +89,11 @@ export function SiteFooter() {
             <FooterLink href={site.quizHref}>Where to start quiz</FooterLink>
           </nav>
 
+          <nav aria-label="Members" className="flex min-w-0 flex-[1_1_180px] flex-col gap-3.5">
+            <div className={HEADING}>MEMBERS</div>
+            <FooterLink href={site.membershipHoldHref}>Pause your membership</FooterLink>
+          </nav>
+
           <div className="flex min-w-0 flex-[1_1_180px] flex-col gap-3.5">
             <div className={HEADING}>VISIT</div>
             <div className="flex items-start gap-2.5">

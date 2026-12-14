@@ -83,10 +83,7 @@ export function VideoCarousel() {
       </div>
 
       <div className="flex items-center justify-between gap-4 px-5 pb-3.5 pt-[18px]">
-        <div className="flex min-w-0 flex-col gap-1">
-          <span className="font-sans font-xwide text-[12px] font-bold tracking-[0.16em] text-volt">
-            VIDEO REVIEWS · {current + 1} OF {SLIDES}
-          </span>
+        <div className="flex min-w-0 flex-col">
           <span className="font-sans text-[22px] font-bold tracking-[-0.02em]">
             Hear it from our members
           </span>

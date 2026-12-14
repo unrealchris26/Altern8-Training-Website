@@ -13,6 +13,8 @@ export const site = {
   chatWithKpHref: "https://welcome.altern8training.com.au/book-a-call-3514",
   timetableHref: `${LIVE}/schedule/`,
   quizHref: "/quiz",
+  // Members-only "Pause your membership" page: footer link only, not in the menu.
+  membershipHoldHref: "/membership-hold",
   directionsHref:
     "https://www.google.com/maps/place/Altern8+Training+-+St+Ives+Gym+%26+Fitness+Center/@-33.7090578,151.1629156,17z/data=!4m8!3m7!1s0x6b0d57d27c27e8cb:0x1f0b99674e9d3430!8m2!3d-33.7090578!4d151.1629156!16s%2Fg%2F11q9l05cm5",
   social: {
