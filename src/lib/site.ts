@@ -72,9 +72,9 @@ export const site = {
     rating: "5.0",
     count: "143",
     href: "https://www.google.com/maps/place/Altern8+Training+-+St+Ives+Gym+%26+Fitness+Center/@-33.7090578,151.1629156,17z/data=!4m8!3m7!1s0x6b0d57d27c27e8cb:0x1f0b99674e9d3430!8m2!3d-33.7090578!4d151.1629156!9m1!1b1!16s%2Fg%2F11q9l05cm5?hl=en",
-    // "Read more reviews" in the Member stories section.
+    // "Read them on Google" in the Member stories rating bar.
     readMoreHref:
-      "https://www.google.com/maps/place/Altern8+Training+-+St+Ives+Gym+%26+Fitness+Center/@-33.7090578,151.1629156,17z/data=!4m8!3m7!1s0x6b0d57d27c27e8cb:0x1f0b99674e9d3430!8m2!3d-33.7090578!4d151.1629156!9m1!1b1!16s%2Fg%2F11q9l05cm5",
+      "https://www.google.com/maps/place/Altern8+Training+-+St+Ives+Gym+%26+Fitness+Center/@-33.7090578,151.1629156,17z/data=!4m8!3m7!1s0x6b0d57d27c27e8cb:0x1f0b99674e9d3430!8m2!3d-33.7090578!4d151.1629156!16s%2Fg%2F11q9l05cm5",
   },
   services: [
     "Group classes",
