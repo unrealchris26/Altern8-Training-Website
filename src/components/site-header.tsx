@@ -11,30 +11,23 @@ import { site } from "@/lib/site";
 const EASE_OUT = [0.23, 1, 0.32, 1] as const;
 
 /*
-  Menu icon: three rows, each three slanted yellow speed stripes leading
-  into a long chalk bar (slanted left end, rounded right end).
-  Drawn on a 28 x 20 grid: rows 4 high at y = 0, 8, 16; 2.4 of slant.
+  Menu icon: three right-aligned lines, 2px thick with 6px between them.
+  Two long chalk lines and a short yellow one. Open, the outer two turn
+  into an X and the middle one fades. Reduced motion swaps it instantly.
 */
-const ROWS = [0, 8, 16];
-function SpeedLines({ className }: { className?: string }) {
+const LINE =
+  "absolute right-0 h-[2px] rounded-full transition-[translate,rotate,width,opacity,background-color] duration-300 ease-[ease] motion-reduce:transition-none";
+function MenuIcon({ open }: { open: boolean }) {
   return (
-    <svg viewBox="0 0 28 20" className={className} aria-hidden focusable="false">
-      {ROWS.map((y) => (
-        <g key={y}>
-          {[0, 3.8, 7.6].map((x) => (
-            <path
-              key={x}
-              d={`M${x} ${y + 4} L${x + 2.4} ${y} H${x + 4.6} L${x + 2.2} ${y + 4} Z`}
-              className="fill-volt"
-            />
-          ))}
-          <path
-            d={`M11.6 ${y + 4} L14 ${y} H26 A2 2 0 0 1 26 ${y + 4} Z`}
-            className="fill-chalk"
-          />
-        </g>
-      ))}
-    </svg>
+    <span aria-hidden className="relative block h-[18px] w-[22px]">
+      <span
+        className={`${LINE} top-0 bg-[#F5F3EE] ${open ? "w-[22px] translate-y-2 rotate-45" : "w-5"}`}
+      />
+      <span className={`${LINE} top-2 w-5 bg-[#F5F3EE] ${open ? "opacity-0" : "opacity-100"}`} />
+      <span
+        className={`${LINE} top-4 ${open ? "w-[22px] -translate-y-2 -rotate-45 bg-[#F5F3EE]" : "w-3 bg-volt"}`}
+      />
+    </span>
   );
 }
 
@@ -280,7 +273,7 @@ export function SiteHeader() {
           />
         </Link>
 
-        <div className="relative z-50 flex items-center gap-3 lg:gap-10">
+        <div className="relative z-50 flex items-center gap-2 lg:gap-10">
           <nav aria-label="Main" className="hidden lg:block">
             <ul className="flex items-center gap-8 xl:gap-9">
               {site.nav.map((item) => {
@@ -317,25 +310,9 @@ export function SiteHeader() {
             aria-controls="mobile-menu"
             aria-label={open ? "Close menu" : "Open menu"}
             onClick={() => setOpen((v) => !v)}
-            className="pressable relative grid size-11 place-items-center rounded-[4px] border border-white/[0.14] bg-ink-2 lg:hidden"
+            className="grid size-11 place-items-center rounded-[12px] border border-[#3A3A3A] bg-[#1A1A1A] transition-colors duration-200 hover:border-volt focus-visible:border-volt focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-volt lg:hidden"
           >
-            <span aria-hidden className="relative grid h-6 w-7 place-items-center">
-              {/* Closed: speed-line bars, the motion mark of the brand */}
-              <SpeedLines
-                className={`absolute h-5 w-7 transition-[opacity,transform] duration-200 ease-[var(--ease-out-strong)] ${
-                  open ? "scale-75 opacity-0" : "scale-100 opacity-100"
-                }`}
-              />
-              {/* Open: a plain X */}
-              <span
-                className={`absolute inset-0 transition-[opacity,transform] duration-200 ease-[var(--ease-out-strong)] ${
-                  open ? "rotate-0 scale-100 opacity-100" : "-rotate-45 scale-75 opacity-0"
-                }`}
-              >
-                <span className="absolute left-[3px] right-[3px] top-1/2 h-[3px] -translate-y-1/2 rotate-45 rounded-full bg-chalk" />
-                <span className="absolute left-[3px] right-[3px] top-1/2 h-[3px] -translate-y-1/2 -rotate-45 rounded-full bg-chalk" />
-              </span>
-            </span>
+            <MenuIcon open={open} />
           </button>
         </div>
       </div>
@@ -349,7 +326,7 @@ export function SiteHeader() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1, transition: { duration: 0.24, ease: EASE_OUT } }}
             exit={{ opacity: 0, transition: { duration: 0.16, ease: EASE_OUT, delay: 0.04 } }}
-            className="fixed inset-0 z-40 bg-ink/[0.98] lg:hidden"
+            className="fixed inset-0 z-40 bg-ink lg:hidden"
           >
             <div className="flex h-full flex-col px-4 pb-8 pt-[100px] sm:px-8 md:pt-[140px]">
               <nav aria-label="Mobile">
