@@ -124,9 +124,9 @@ export function SiteFooter() {
               <Mail aria-hidden className={ICON} strokeWidth={2.25} />
               {site.email}
             </FooterLink>
-            <FooterLink href={site.chatWithKpHref} className={ICON_LINK}>
+            <FooterLink href={site.chatWithTeamHref} className={ICON_LINK}>
               <CalendarCheck aria-hidden className={ICON} strokeWidth={2.25} />
-              Book a chat with KP
+              Book a chat with our team
             </FooterLink>
             {/* Social icons. Each link is a 40px tap target; the row is
                 pulled left so the first icon lines up with the text above. */}

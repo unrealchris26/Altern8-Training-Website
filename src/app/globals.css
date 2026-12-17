@@ -19,6 +19,26 @@
 
   --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out-strong: cubic-bezier(0.77, 0, 0.175, 1);
+
+  /* Play-button shockwave (Kieren's intro video). One 2.4s beat: the
+     button thumps, two rings and a soft glow ripple out, then a rest. */
+  --animate-shockwave: shockwave 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  --animate-shockwave-glow: shockwave-glow 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  --animate-thump: thump 2.4s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
+
+  @keyframes shockwave {
+    0% { transform: scale(1); opacity: 1; }
+    15% { opacity: 1; }
+    60%, 100% { transform: scale(2.5); opacity: 0; }
+  }
+  @keyframes shockwave-glow {
+    0% { transform: scale(1); opacity: 0.9; }
+    50%, 100% { transform: scale(2); opacity: 0; }
+  }
+  @keyframes thump {
+    0%, 22%, 100% { transform: scale(1); }
+    8% { transform: scale(1.12); }
+  }
 }
 
 @layer base {

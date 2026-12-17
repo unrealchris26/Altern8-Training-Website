@@ -75,54 +75,50 @@ const TYPES: Record<
 
 const ORDER: TypeKey[] = ["starter", "routine", "strength", "allround"];
 
+// Questions agreed with KP. Q1–Q3 reuse the answer options from the old
+// LeadConnector quiz on the live site. Each answer scores one result type.
 const QS: { q: string; o: [string, TypeKey][] }[] = [
   {
-    q: "Your ideal workout feels like…",
+    q: "How would you describe your fitness level?",
     o: [
-      ["Someone showing me exactly what to do", "starter"],
-      ["Same time, same crew, every week", "routine"],
-      ["Lifting heavier than last time", "strength"],
-      ["Something different every session", "allround"],
+      ["Complete beginner, I haven't trained in a while", "starter"],
+      ["Some experience, I work out occasionally", "routine"],
+      ["Fairly active, I train regularly but want more structure", "allround"],
+      ["Advanced, I'm looking to level up seriously", "strength"],
     ],
   },
   {
-    q: "Be honest. What's your biggest gym hurdle?",
+    q: "What would you like to achieve in 3 months' time?",
     o: [
-      ["Not knowing where to start", "starter"],
-      ["Staying consistent", "routine"],
-      ["Hitting a plateau", "strength"],
-      ["Getting bored", "allround"],
+      ["Lose weight and feel better in my body", "allround"],
+      ["Build strength and muscle", "strength"],
+      ["Improve my fitness and endurance", "allround"],
+      ["Create a consistent routine I can actually stick to", "routine"],
+      ["General health, I want to feel good long term", "starter"],
     ],
   },
   {
-    q: "Pick your win for the next 3 months",
+    q: "What's held you back in the past?",
     o: [
-      ["Feeling confident walking in", "starter"],
-      ["Not missing a single week", "routine"],
-      ["A new personal best", "strength"],
-      ["More energy day to day", "allround"],
+      ["Injuries or niggles", "starter"],
+      ["I didn't know where to start", "starter"],
+      ["I lost motivation without accountability", "routine"],
+      ["I couldn't find a schedule that fit my life", "routine"],
+      ["I've tried before but didn't see results", "strength"],
+      ["Nothing, this is my first time", "allround"],
     ],
   },
   {
-    q: "What would keep you coming back?",
+    q: "What would keep you coming back the most?",
     o: [
-      ["A coach who knows me and my injuries", "starter"],
-      ["People who notice when I'm missing", "routine"],
-      ["Seeing my numbers go up", "strength"],
-      ["The variety and the laughs", "allround"],
+      ["A coach who can work around my injuries and niggles", "starter"],
+      ["A gym environment that's friendly and motivating", "allround"],
+      ["Results: hitting my target numbers", "strength"],
+      ["Structure and accountability", "routine"],
     ],
   },
   {
-    q: "Your perfect Saturday morning?",
-    o: [
-      ["Easing in, no pressure", "starter"],
-      ["Same plan as every Saturday", "routine"],
-      ["A big session, then brunch", "strength"],
-      ["A hike, a swim, whatever comes up", "allround"],
-    ],
-  },
-  {
-    q: "How many days a week can you really train?",
+    q: "How many sessions would you like to realistically fit in a week?",
     o: [
       ["1 to 2, to start with", "starter"],
       ["3, like clockwork", "routine"],
@@ -278,7 +274,7 @@ export function Quiz() {
               />
               <div className={s.txt}>
                 <h1>
-                  Answer 6 questions. We&apos;ll tell you <span>exactly where to start.</span>
+                  Answer {QS.length} questions. We&apos;ll tell you <span>exactly where to start.</span>
                 </h1>
                 <p className={s.lead}>
                   Thinking about getting back into training? Take this 1-minute quiz and get a free starting
@@ -286,7 +282,7 @@ export function Quiz() {
                 </p>
                 <div className={s.meta}>
                   <span>
-                    <b>6</b> questions
+                    <b>{QS.length}</b> questions
                   </span>
                   <span>
                     <b>1</b> minute
@@ -318,7 +314,7 @@ export function Quiz() {
                     aria-pressed={ans[view.i]?.j === j}
                     onClick={() => pick(view.i, j)}
                   >
-                    <span className={s.letter}>{"ABCD"[j]}</span>
+                    <span className={s.letter}>{"ABCDEF"[j]}</span>
                     <span className={s.answer}>{text}</span>
                   </button>
                 ))}
@@ -443,9 +439,9 @@ function Reveal({
         </div>
         <div className={s.btns}>
           <a className={cx(s.btn, s.dk, s.full)} href={BOOK} target="_blank" rel="noopener">
-            Book a chat with Kieren
+            Book a chat with our team
           </a>
-          <a className={cx(s.btn, s.ln, s.full)} href={site.claimIntroHref} target="_blank" rel="noopener">
+          <a className={cx(s.btn, s.ln, s.full)} href={site.claimIntroHref}>
             See the intro offer
           </a>
         </div>

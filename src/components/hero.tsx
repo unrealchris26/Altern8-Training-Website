@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowRight, MapPin, Star } from "lucide-react";
 import { site } from "@/lib/site";
 import { HeroCollage } from "./hero-collage";
@@ -70,7 +71,7 @@ export function Hero() {
           className="enter-fade mt-8 flex flex-wrap gap-[11px] lg:mt-[36px]"
           style={{ ["--i" as string]: 2 }}
         >
-          <a
+          <Link
             href={site.claimIntroHref}
             className="pressable group flex h-[60px] w-full items-center justify-between gap-4 rounded-full bg-volt pl-[26px] pr-[7px] text-[16px] font-bold text-ink hover:bg-volt-hi sm:w-auto sm:justify-start sm:pl-7"
           >
@@ -82,13 +83,13 @@ export function Hero() {
                 strokeWidth={2.25}
               />
             </span>
-          </a>
-          <a
-            href={site.chatWithKpHref}
+          </Link>
+          <Link
+            href={site.bookAChatHref}
             className="pressable inline-flex h-[60px] w-full items-center justify-center rounded-full border border-white/[0.16] px-[28px] text-[16px] font-bold text-chalk hover:border-white/35 hover:bg-white/[0.04] sm:w-auto"
           >
-            Book a chat with KP
-          </a>
+            Book a chat with our team
+          </Link>
         </div>
 
         <div

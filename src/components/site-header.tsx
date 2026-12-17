@@ -247,11 +247,11 @@ export function SiteHeader() {
             {site.email}
           </a>
           <a
-            href={site.chatWithKpHref}
+            href={site.chatWithTeamHref}
             className="inline-flex items-center gap-2 font-medium text-volt transition-colors duration-200 hover:text-volt-hi"
           >
             <span aria-hidden className="size-1.5 rounded-full bg-volt" />
-            Book a chat with KP
+            Book a chat with our team
           </a>
         </div>
       </div>
@@ -404,11 +404,11 @@ export function SiteHeader() {
               </nav>
               <div className="mt-auto flex flex-col gap-4 text-[15px]">
                 <a
-                  href={site.chatWithKpHref}
+                  href={site.chatWithTeamHref}
                   className="inline-flex items-center gap-3 font-medium text-volt"
                 >
                   <span aria-hidden className="size-1.5 rounded-full bg-volt" />
-                  Book a chat with KP
+                  Book a chat with our team
                 </a>
                 <a
                   href={site.phone.href}

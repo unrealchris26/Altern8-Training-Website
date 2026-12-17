@@ -27,7 +27,7 @@ export function QuizBanner() {
         </span>
         <div className="flex min-w-0 flex-[1_1_420px] flex-col gap-2">
           <div className="font-sans font-xwide text-[13px] font-bold tracking-[0.16em] text-volt max-sm:text-balance">
-            1-MINUTE QUIZ&nbsp;· 6 QUESTIONS
+            1-MINUTE QUIZ&nbsp;· 5 QUESTIONS
           </div>
           <h2
             id="quiz-banner-title"
@@ -36,7 +36,7 @@ export function QuizBanner() {
             Not sure where to <span className="text-volt">start?</span>
           </h2>
           <p className="text-[17px] leading-[1.55] text-[#C9C6BF]">
-            Answer 6 questions and get a free starting plan built around your
+            Answer 5 questions and get a free starting plan built around your
             goals and your week.
           </p>
         </div>

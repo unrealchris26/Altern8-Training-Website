@@ -1,10 +1,11 @@
 import Image from "next/image";
 import { site } from "@/lib/site";
+import { keepRanges } from "@/lib/keep-ranges";
 import { HeroVideo } from "./hero-video";
 import s from "./hero-collage.module.css";
 
 export function HeroCollage() {
-  const { testimonial } = site;
+  const { memberQuote: q } = site;
   return (
     <div className={`${s.collage} enter-card`}>
       <div className={s.stage}>
@@ -20,7 +21,7 @@ export function HeroCollage() {
           />
           <span aria-hidden className={s.fade} />
           <figcaption className={s.caption}>
-            Outdoor &amp; indoor sessions
+            Indoor &amp; outdoor sessions
           </figcaption>
         </figure>
 
@@ -39,22 +40,33 @@ export function HeroCollage() {
         </a>
 
         <figure className={s.testimonial}>
-          <svg
-            aria-hidden
-            viewBox="0 0 30 22"
-            className={s.quoteMark}
-            fill="#FBCE07"
-          >
-            <path d="M0 22V13.2C0 5.9 3.6 1.5 10.8 0l1.4 3.1C8.4 4.3 6.6 6.6 6.4 10H12v12H0Zm17.8 0V13.2C17.8 5.9 21.4 1.5 28.6 0L30 3.1c-3.8 1.2-5.6 3.5-5.8 6.9h5.6v12h-12Z" />
-          </svg>
           <blockquote className={s.quote}>
             <p>
-              <span className={s.highlight}>{testimonial.quote}</span>
+              &ldquo;{q.lead} <span className={s.highlight}>{keepRanges(q.highlight)}</span>&rdquo;
             </p>
           </blockquote>
           <figcaption className={s.footer}>
-            <span className={s.name}>{testimonial.name}</span>
-            <span className={s.context}>{testimonial.context}</span>
+            <Image
+              src={q.photo}
+              alt={q.name}
+              width={160}
+              height={160}
+              sizes="40px"
+              className={s.avatar}
+            />
+            <span className={s.who}>
+              <span className={s.name}>{q.name}</span>
+              <span className={s.source}>
+                <span className={s.stars} role="img" aria-label="5 stars">
+                  {Array.from({ length: 5 }, (_, i) => (
+                    <svg key={i} aria-hidden viewBox="0 0 24 24" fill="#FBCE07">
+                      <path d="M12 17.3l6.2 3.7-1.6-7 5.4-4.7-7.2-.6L12 2 9.2 8.7l-7.2.6 5.4 4.7-1.6 7z" />
+                    </svg>
+                  ))}
+                </span>
+                {q.source}
+              </span>
+            </span>
           </figcaption>
         </figure>
       </div>

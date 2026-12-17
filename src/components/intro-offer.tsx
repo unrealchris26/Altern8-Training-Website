@@ -93,10 +93,10 @@ export function IntroOffer() {
           <div className="flex flex-col gap-4">
             <ClaimIntroButton className="flex justify-between gap-3 pl-[22px] text-[16px] sm:whitespace-nowrap" />
             <a
-              href={site.chatWithKpHref}
+              href={site.chatWithTeamHref}
               className="self-center text-[15px] font-medium text-[#F5F3EE] underline"
             >
-              Not sure yet? Book a chat with KP
+              Not sure yet? Book a chat with our team
             </a>
           </div>
         </div>

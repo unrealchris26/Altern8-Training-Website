@@ -283,24 +283,22 @@
   box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
 }
 
-.quoteMark {
-  display: block;
-  width: 30px;
-  height: 22px;
-}
-
+/* Card layout follows the member quote card on the Intro to Training page,
+   on the light background. Yellow text doesn't read on white, so the yellow
+   part of the quote is a marker highlight. */
 .quote {
-  margin-top: calc(12 * var(--u));
-  font-size: max(14px, calc(17 * var(--u)));
-  font-weight: 600;
-  line-height: 1.6;
+  font-family: var(--font-sans);
+  font-size: max(15px, calc(18 * var(--u)));
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: -0.02em;
 }
 
-/* Marker highlight behind every line of the quote */
+/* Marker highlight behind every line of the yellow part */
 .highlight {
   background: #fbce07;
   color: #0f0f0f;
-  padding: 0.08em 0.3em;
+  padding: 0.04em 0.25em;
   border-radius: 3px;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
@@ -308,24 +306,51 @@
 
 .footer {
   display: flex;
-  justify-content: space-between;
-  align-items: baseline;
+  align-items: center;
   gap: 12px;
-  margin-top: 14px;
-  padding-top: 12px;
+  margin-top: max(14px, calc(18 * var(--u)));
+  padding-top: max(12px, calc(14 * var(--u)));
   border-top: 1px solid #e4e1d8;
 }
 
-.name {
-  font-size: 13px;
-  font-weight: 600;
-  white-space: nowrap;
+.avatar {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  object-fit: cover;
 }
 
-.context {
+.who {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.name {
+  font-family: var(--font-inter);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.source {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-inter);
   font-size: 12.5px;
   color: #6b6b6b;
-  text-align: right;
+}
+
+.stars {
+  display: inline-flex;
+  gap: 1px;
+}
+
+.stars svg {
+  width: 13px;
+  height: 13px;
 }
 
 /* Below ~480px of collage the testimonial's min font sizes make it taller
@@ -339,6 +364,13 @@
     }
     .caption {
       display: none;
+    }
+  }
+  /* Narrowest tablet widths: the member quote needs a little more room
+     to stay clear of the video thumbnail. */
+  @container (max-width: 339px) {
+    .stage {
+      aspect-ratio: 560 / 820;
     }
   }
 }

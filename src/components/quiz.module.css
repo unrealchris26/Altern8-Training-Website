@@ -459,3 +459,11 @@
     transition: none !important;
   }
 }
+
+/* An odd last answer (5-option questions) spans the full row in the
+   two-column layout instead of sitting alone in the left column. */
+@media (min-width: 561px) {
+  .tile:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}

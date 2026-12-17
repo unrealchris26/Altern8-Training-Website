@@ -202,10 +202,10 @@ export function OurTeam() {
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3.5">
             <ClaimIntroButton className="inline-flex gap-4 whitespace-nowrap pl-7 text-[17px]" />
             <a
-              href={site.chatWithKpHref}
+              href={site.chatWithTeamHref}
               className="text-[17px] font-semibold text-volt underline transition-colors duration-200 hover:text-[#FFE066]"
             >
-              Book a chat with KP
+              Book a chat with our team
             </a>
           </div>
         </div>

@@ -7,10 +7,14 @@ export const site = {
   name: "Altern8 Training",
   phone: { display: "0450 909 388", href: "tel:+61450909388" },
   email: "altern8.training@gmail.com",
-  // "Claim my 4-week intro" lands on the live intro-offer page for now.
-  claimIntroHref: `${LIVE}/intro-offer/`,
-  // "Book a chat with KP": the existing book-a-call page.
-  chatWithKpHref: "https://welcome.altern8training.com.au/book-a-call-3514",
+  // "Claim my 4-week intro" (and "Start 4-week intro"): the Intro to
+  // Training Program page, which has the price card and checkout.
+  claimIntroHref: "/intro-to-training-programs",
+  // "Book a chat with our team": the existing book-a-call page.
+  chatWithTeamHref: "https://welcome.altern8training.com.au/book-a-call-3514",
+  // The /book-a-chat page, with the live GHL booking calendar. The hero
+  // button links here.
+  bookAChatHref: "/book-a-chat",
   timetableHref: `${LIVE}/schedule/`,
   quizHref: "/quiz",
   // Intro to Training Program page (same URL as on the live site).
@@ -46,7 +50,7 @@ export const site = {
         },
         {
           label: "Where to start quiz",
-          note: "6 questions, 1 minute, a free plan",
+          note: "5 questions, 1 minute, a free plan",
           href: "/quiz",
         },
       ],
@@ -70,11 +74,15 @@ export const site = {
     detail: "8 nutrition lessons · Coached at your level",
     detailShort: "8 nutrition lessons included",
   },
-  // Member quote supplied by the owner (word for word).
-  testimonial: {
-    quote: "I love being able to just turn up and my workout is already planned for me.",
-    name: "Rhiannon",
-    context: "Member since 2024",
+  // Member quote from Rebecca Hill's Google review (shortened with "…",
+  // otherwise word for word). The highlight is shown in yellow. Used on the
+  // homepage hero card and the Intro to Training page.
+  memberQuote: {
+    lead: "I joined Altern8 2 months ago thinking that I would try and fit in one session per week. …",
+    highlight: "I now attend 3-4 times per week.",
+    name: "Rebecca Hill",
+    photo: "/images/review-rebecca-hill.jpg",
+    source: "Google review",
   },
   // From the Google Business Profile, as of 3 Dec 2026. Update as reviews come in.
   reviews: {
@@ -86,7 +94,7 @@ export const site = {
       "https://www.google.com/maps/place/Altern8+Training+-+St+Ives+Gym+%26+Fitness+Center/@-33.7090578,151.1629156,17z/data=!4m8!3m7!1s0x6b0d57d27c27e8cb:0x1f0b99674e9d3430!8m2!3d-33.7090578!4d151.1629156!16s%2Fg%2F11q9l05cm5",
   },
   services: [
-    "Group classes",
+    "Indoor group classes",
     "Outdoor classes",
     "Intro to training",
     "8-week strength program",

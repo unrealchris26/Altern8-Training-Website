@@ -63,13 +63,14 @@ export function HowItWorks() {
               id="how-it-works-title"
               className="font-sans text-[64px] font-extrabold leading-none tracking-[-0.035em] text-[#F5F3EE] max-sm:text-[44px] max-sm:text-balance"
             >
-              Three steps to your <span className="text-volt">first session.</span>
+              Three steps to a <span className="text-volt">confident start.</span>
             </h2>
           </div>
           <div className="flex min-w-0 flex-[0_1_440px] flex-col gap-6 max-sm:items-center max-sm:text-center">
             <p className="text-[18px] leading-[1.6] text-[#C9C6BF]">
-              Never trained in a group before? That&apos;s fine. Here&apos;s
-              exactly what happens after you claim your intro.
+              New to training, or coming back after time off? You won&apos;t be
+              thrown in the deep end, and it all fits around your week.
+              Here&apos;s exactly what happens next.
             </p>
             <ClaimIntroButton className="inline-flex gap-4 self-start pl-7 text-[17px] max-sm:self-center" />
           </div>
@@ -83,7 +84,7 @@ export function HowItWorks() {
               className="flex h-[280px] flex-col gap-4 rounded-[20px] bg-[#F4F1EA] p-6 text-[#111111]"
             >
               <div className="font-sans text-[17px] font-bold">
-                Book your first class
+                Book a quick call
               </div>
               <div className="grid grid-cols-5 gap-2">
                 {DAYS.map((d) => (
@@ -101,11 +102,11 @@ export function HowItWorks() {
               </div>
               <div className="flex flex-col gap-2">
                 <div className="flex items-center justify-between rounded-[14px] border border-[#E2DDD2] bg-white px-4 py-3.5 text-[14px] font-medium">
-                  Morning class
-                  <span className="text-[13px] text-[#6B675F]">Indoors</span>
+                  Morning call
+                  <span className="text-[13px] text-[#6B675F]">Phone</span>
                 </div>
                 <div className="flex items-center justify-between rounded-[14px] border border-volt bg-volt px-4 py-3.5 text-[14px] font-semibold">
-                  Evening class
+                  Evening call
                   <span className="inline-flex size-[22px] items-center justify-center rounded-full bg-[#111111]">
                     <svg
                       aria-hidden
@@ -126,8 +127,8 @@ export function HowItWorks() {
             </div>
             <StepText
               step="STEP 01"
-              title="Book your intro"
-              body="Pick a class time that fits around work, school runs and family."
+              title="Book a quick call"
+              body="A short phone chat with one of our trainers, to see if our times and our vibe suit you."
             />
           </div>
 
@@ -143,8 +144,8 @@ export function HowItWorks() {
             </div>
             <StepText
               step="STEP 02"
-              title="Meet your coach"
-              body="We learn your goals, your week and any old injuries before you lift a thing."
+              title="Your free consultation"
+              body="Sit down one-on-one with a trainer. We learn your goals and any old injuries, then pick two training days that fit your week, plus a backup day for when life gets busy."
             />
           </div>
 
@@ -160,8 +161,8 @@ export function HowItWorks() {
             </div>
             <StepText
               step="STEP 03"
-              title="Start training"
-              body="Small groups, indoors or at the park, with every move scaled to your level."
+              title="One-on-one, then groups"
+              body="For about 4 weeks you follow your own simpler program, coached one-on-one. When you're ready, you join our small groups, indoors at the studio or outdoors at the park."
             />
           </div>
         </div>
