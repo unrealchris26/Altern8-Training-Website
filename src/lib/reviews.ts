@@ -1,11 +1,34 @@
 // Real Google reviews, shown in the Member stories review ticker on the
-// homepage, in this order. Copy each one word for word from Google, including
-// its spelling and punctuation. Never write or edit review text.
+// homepage, in this order, and on the /reviews page. Copy each one word for
+// word from Google, including its spelling and punctuation. Never write or
+// edit review text.
 //
 // To add a review, append an entry: the ticker and its "Review X of N" count
 // pick it up automatically. `photo` is optional: put the reviewer's Google
 // profile photo in public/images/ and give its path, or leave it out and the
 // card shows their initial in a coloured circle, as Google does.
+
+import { site } from "./site";
+
+/*
+  Settings for the /reviews page. The rating and review count are the ones
+  in lib/site.ts (site.reviews), shared with the homepage: update them there
+  and both pages follow.
+*/
+export const reviewsPage = {
+  rating: site.reviews.rating,
+  reviewCount: site.reviews.count,
+  // TODO(reviews): Altern8's Google reviews link, to be supplied.
+  // "Read all reviews on Google" goes here.
+  googleReviewsUrl: "#TODO-google-reviews-url",
+  // TODO(reviews): Google "write a review" link, to be supplied.
+  // "Already a member? Leave us a review" goes here.
+  leaveReviewUrl: "#TODO-leave-review-url",
+  // Shown big at the top of the page (left out of the grid below it).
+  featured: "Heather McEvoy",
+  // The one yellow card in the grid.
+  highlighted: "Veenu Bharara",
+};
 
 export type GoogleReview = {
   name: string;

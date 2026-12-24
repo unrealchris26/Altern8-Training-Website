@@ -40,16 +40,21 @@ const childrenOf = (item: NavItem): readonly NavChild[] | undefined =>
 // Only internal routes ("/...") can match.
 const isActive = (item: NavItem, path: string) =>
   item.href === path || (childrenOf(item)?.some((c) => c.href === path) ?? false);
-const current = (href: string, path: string) => (href === path ? ("page" as const) : undefined);
+// "page" for the page itself; "true" when the page is within the item's
+// section (see SiteHeader's `section`).
+const current = (href: string, path: string, inSection?: boolean) =>
+  href === path ? ("page" as const) : inSection ? ("true" as const) : undefined;
 
 // Internal routes go through next/link; everything else is a plain link.
 function NavLink({
   href,
+  inSection,
   className,
   onClick,
   children,
 }: {
   href: string;
+  inSection?: boolean;
   className?: string;
   onClick?: () => void;
   children: ReactNode;
@@ -57,13 +62,18 @@ function NavLink({
   const path = usePathname();
   if (href.startsWith("/")) {
     return (
-      <Link href={href} className={className} onClick={onClick} aria-current={current(href, path)}>
+      <Link
+        href={href}
+        className={className}
+        onClick={onClick}
+        aria-current={current(href, path, inSection)}
+      >
         {children}
       </Link>
     );
   }
   return (
-    <a href={href} className={className} onClick={onClick}>
+    <a href={href} className={className} onClick={onClick} aria-current={current(href, path, inSection)}>
       {children}
     </a>
   );
@@ -205,7 +215,9 @@ function NavDropdown({
   );
 }
 
-export function SiteHeader() {
+// `section`: the menu item to mark active on pages that aren't its own link,
+// e.g. "Resources" on Free Recipes and blog posts.
+export function SiteHeader({ section }: { section?: string } = {}) {
   const [open, setOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const reduceMotion = useReducedMotion();
@@ -273,8 +285,8 @@ export function SiteHeader() {
           />
         </Link>
 
-        <div className="relative z-50 flex items-center gap-2 lg:gap-10">
-          <nav aria-label="Main" className="hidden lg:block">
+        <div className="relative z-50 flex items-center gap-2 xl:gap-10">
+          <nav aria-label="Main" className="hidden xl:block">
             <ul className="flex items-center gap-8 xl:gap-9">
               {site.nav.map((item) => {
                 const children = childrenOf(item);
@@ -283,11 +295,15 @@ export function SiteHeader() {
                     key={item.label}
                     label={item.label}
                     items={children}
-                    active={isActive(item, path)}
+                    active={(isActive(item, path) || item.label === section)}
                   />
                 ) : (
                   <li key={item.label}>
-                    <NavLink href={item.href} className={`${NAV_LINK} aria-[current=page]:text-volt`}>
+                    <NavLink
+                      href={item.href}
+                      inSection={item.label === section}
+                      className={`${NAV_LINK} aria-[current=page]:text-volt aria-[current=true]:text-volt`}
+                    >
                       {item.label}
                     </NavLink>
                   </li>
@@ -310,7 +326,7 @@ export function SiteHeader() {
             aria-controls="mobile-menu"
             aria-label={open ? "Close menu" : "Open menu"}
             onClick={() => setOpen((v) => !v)}
-            className="grid size-11 place-items-center rounded-[12px] border border-[#3A3A3A] bg-[#1A1A1A] transition-colors duration-200 hover:border-volt focus-visible:border-volt focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-volt lg:hidden"
+            className="grid size-11 place-items-center rounded-[12px] border border-[#3A3A3A] bg-[#1A1A1A] transition-colors duration-200 hover:border-volt focus-visible:border-volt focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-volt xl:hidden"
           >
             <MenuIcon open={open} />
           </button>
@@ -326,7 +342,7 @@ export function SiteHeader() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1, transition: { duration: 0.24, ease: EASE_OUT } }}
             exit={{ opacity: 0, transition: { duration: 0.16, ease: EASE_OUT, delay: 0.04 } }}
-            className="fixed inset-0 z-40 bg-ink lg:hidden"
+            className="fixed inset-0 z-40 bg-ink xl:hidden"
           >
             <div className="flex h-full flex-col px-4 pb-8 pt-[100px] sm:px-8 md:pt-[140px]">
               <nav aria-label="Mobile">
@@ -360,7 +376,7 @@ export function SiteHeader() {
                         <div className="py-4">
                           <p
                             className={`text-[15px] font-bold uppercase tracking-[0.12em] ${
-                              isActive(item, path) ? "text-volt" : "text-chalk"
+                              (isActive(item, path) || item.label === section) ? "text-volt" : "text-chalk"
                             }`}
                           >
                             {item.label}
@@ -387,8 +403,9 @@ export function SiteHeader() {
                       ) : (
                         <NavLink
                           href={item.href}
+                          inSection={item.label === section}
                           onClick={() => setOpen(false)}
-                          className="flex items-center justify-between py-4 text-[15px] font-bold uppercase tracking-[0.12em] text-chalk aria-[current=page]:text-volt"
+                          className="flex items-center justify-between py-4 text-[15px] font-bold uppercase tracking-[0.12em] text-chalk aria-[current=page]:text-volt aria-[current=true]:text-volt"
                         >
                           {item.label}
                           <ArrowUpRight

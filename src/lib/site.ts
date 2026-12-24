@@ -5,6 +5,8 @@ const LIVE = "https://www.altern8training.com.au";
 
 export const site = {
   name: "Altern8 Training",
+  // The site's domain, for absolute URLs (structured data).
+  url: LIVE,
   phone: { display: "0450 909 388", href: "tel:+61450909388" },
   email: "altern8.training@gmail.com",
   // "Claim my 4-week intro" (and "Start 4-week intro"): the Intro to
@@ -16,6 +18,12 @@ export const site = {
   // button links here.
   bookAChatHref: "/book-a-chat",
   timetableHref: `${LIVE}/schedule/`,
+  // Resources pages (all rebuilt here).
+  resources: {
+    recipesHref: "/category/free-recipes",
+    blogHref: "/category/blog",
+    faqHref: "/faqs",
+  },
   quizHref: "/quiz",
   // Intro to Training Program page (same URL as on the live site).
   introProgram: {
@@ -55,18 +63,30 @@ export const site = {
         },
       ],
     },
+    { label: "Timetable", href: "/timetable" },
     {
       label: "About",
-      href: `${LIVE}/our-story/`,
+      href: "/our-story",
       children: [
-        { label: "Our story", note: "How Altern8 started", href: `${LIVE}/our-story/` },
+        { label: "Our story", note: "How Altern8 started", href: "/our-story" },
         { label: "Our team", note: "Meet the coaches", href: "/our-team" },
       ],
     },
-    { label: "Resources", href: `${LIVE}/category/blog/` },
-    { label: "Store", href: `${LIVE}/store/` },
-    { label: "Reviews", href: `${LIVE}/reviews/` },
-    { label: "Contact", href: `${LIVE}/contact/` },
+    // Also shown as active on recipe and blog posts (SiteHeader section="Resources").
+    {
+      label: "Resources",
+      href: "/category/blog",
+      children: [
+        { label: "Blog", note: "Training and fitness articles", href: "/category/blog" },
+        { label: "Free Recipes", note: "Simple, low-carb recipes", href: "/category/free-recipes" },
+        { label: "FAQ", note: "Your questions answered", href: "/faqs" },
+        // Not rebuilt yet: the live site's calculator.
+        { label: "Macro Calculator", note: "Work out your daily macros", href: `${LIVE}/macro-calculator/` },
+      ],
+    },
+    { label: "Store", href: "/store" },
+    { label: "Reviews", href: "/reviews" },
+    { label: "Contact", href: "/contact" },
   ],
   offer: {
     title: "4-Week Intro Program",
